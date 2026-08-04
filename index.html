@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>QuizSphere | Quiz Game</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="background-grid"></div>
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+
+  <main class="app-wrapper">
+
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <span class="logo-symbol">Q</span>
+
+        <span>
+          <strong>QuizSphere</strong>
+          <small>Knowledge Challenge</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="themeButton"
+        class="theme-toggle"
+        aria-label="Change theme"
+      >
+        <span id="themeIcon">☀</span>
+      </button>
+    </nav>
+
+    <section class="quiz-container">
+
+      <!-- Start Screen -->
+
+      <section id="startScreen" class="screen active">
+
+        <div class="start-screen-layout">
+
+          <div class="start-main">
+
+            <span class="mini-title">
+              Interactive Learning Game
+            </span>
+
+            <h1>
+              How strong is your
+              <span>general knowledge?</span>
+            </h1>
+
+            <p class="start-text">
+              Answer questions from science technology mathematics
+              geography and general knowledge.
+            </p>
+
+            <div class="start-statistics">
+
+              <article>
+                <span class="stat-icon">?</span>
+
+                <div>
+                  <strong id="questionCountDisplay">
+                    8 Questions
+                  </strong>
+
+                  <small>Multiple choice</small>
+                </div>
+              </article>
+
+              <article>
+                <span class="stat-icon">⌛</span>
+
+                <div>
+                  <strong>15 Seconds</strong>
+                  <small>For each question</small>
+                </div>
+              </article>
+
+              <article>
+                <span class="stat-icon">★</span>
+
+                <div>
+                  <strong id="startBestScore">
+                    0 / 8
+                  </strong>
+
+                  <small>Highest score</small>
+                </div>
+              </article>
+
+            </div>
+
+            <button
+              type="button"
+              id="startButton"
+              class="main-button"
+            >
+              Start Quiz
+              <span>→</span>
+            </button>
+
+            <p class="keyboard-tip">
+              Use keyboard numbers 1 to 4 to select answers.
+            </p>
+
+          </div>
+
+          <div class="preview-card">
+
+            <div class="preview-top">
+              <span>Question preview</span>
+
+              <span class="preview-number">
+                01 / 08
+              </span>
+            </div>
+
+            <div class="preview-category">
+              Science
+            </div>
+
+            <h2>
+              Which planet is known as the Red Planet?
+            </h2>
+
+            <div class="preview-options">
+
+              <div>
+                <span>A</span>
+                Venus
+              </div>
+
+              <div class="selected-preview">
+                <span>B</span>
+                Mars
+              </div>
+
+              <div>
+                <span>C</span>
+                Jupiter
+              </div>
+
+              <div>
+                <span>D</span>
+                Saturn
+              </div>
+
+            </div>
+
+            <div class="preview-footer">
+
+              <div class="preview-progress">
+                <span></span>
+              </div>
+
+              <small>Keep learning</small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Quiz Screen -->
+
+      <section id="quizScreen" class="screen">
+
+        <div class="quiz-layout">
+
+          <aside class="quiz-sidebar">
+
+            <div class="sidebar-heading">
+              <span>Quiz progress</span>
+              <h2>Stay focused</h2>
+            </div>
+
+            <div class="sidebar-stat">
+
+              <span>Current question</span>
+
+              <strong>
+                <span id="currentQuestion">1</span>
+                /
+                <span id="totalQuestions">8</span>
+              </strong>
+
+            </div>
+
+            <div class="sidebar-stat">
+
+              <span>Current score</span>
+
+              <strong id="score">0</strong>
+
+            </div>
+
+            <div id="timerBox" class="sidebar-stat timer-stat">
+
+              <span>Time remaining</span>
+
+              <strong>
+                <span id="timer">15</span>s
+              </strong>
+
+            </div>
+
+            <div class="sidebar-progress-label">
+              <span>Quiz completion</span>
+            </div>
+
+            <div class="question-progress">
+              <div id="questionProgress"></div>
+            </div>
+
+            <div class="sidebar-note">
+              <span>Tip</span>
+
+              <p>
+                Read every answer carefully before selecting your option.
+              </p>
+            </div>
+
+          </aside>
+
+          <section class="question-panel">
+
+            <div class="question-header">
+
+              <div class="question-tags">
+                <span
+                  id="categoryLabel"
+                  class="category-label"
+                >
+                  General Knowledge
+                </span>
+
+                <span
+                  id="difficultyLabel"
+                  class="difficulty-label"
+                >
+                  Easy
+                </span>
+              </div>
+
+              <span class="question-index">
+                Question
+                <strong id="questionNumberText">
+                  01
+                </strong>
+              </span>
+
+            </div>
+
+            <div class="timer-progress">
+              <div id="timerProgress"></div>
+            </div>
+
+            <div class="question-content">
+
+              <p class="question-label">
+                Select the correct answer
+              </p>
+
+              <h2 id="questionText">
+                Question goes here
+              </h2>
+
+            </div>
+
+            <div
+              id="answersContainer"
+              class="answers-container"
+            ></div>
+
+            <div
+              id="feedbackBox"
+              class="feedback-box"
+              role="status"
+              aria-live="polite"
+              hidden
+            >
+
+              <span
+                id="feedbackIcon"
+                class="feedback-icon"
+              >
+                ✓
+              </span>
+
+              <div>
+                <strong id="feedbackTitle">
+                  Correct answer
+                </strong>
+
+                <p id="feedbackText">
+                  Good work. Your answer is correct.
+                </p>
+              </div>
+
+            </div>
+
+            <div class="question-actions">
+
+              <span>
+                Press Enter to continue after answering.
+              </span>
+
+              <button
+                type="button"
+                id="nextButton"
+                class="next-button"
+                hidden
+              >
+                Next Question
+                <span>→</span>
+              </button>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </section>
+
+      <!-- Result Screen -->
+
+      <section id="resultScreen" class="screen">
+
+        <div class="result-screen-layout">
+
+          <div class="result-score-area">
+
+            <div id="scoreCircle" class="score-circle">
+
+              <div>
+                <strong id="percentageScore">
+                  0%
+                </strong>
+
+                <span>Final score</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="result-content">
+
+            <span class="mini-title">
+              Quiz Completed
+            </span>
+
+            <h1 id="resultTitle">
+              Well done!
+            </h1>
+
+            <p id="resultMessage">
+              You completed the quiz successfully.
+            </p>
+
+            <div class="result-cards">
+
+              <article>
+                <span>Correct answers</span>
+
+                <strong>
+                  <span id="finalScore">0</span>
+                  /
+                  <span id="maximumScore">8</span>
+                </strong>
+              </article>
+
+              <article>
+                <span>Incorrect</span>
+
+                <strong id="incorrectScore">
+                  0
+                </strong>
+              </article>
+
+              <article>
+                <span>Best score</span>
+
+                <strong id="bestScore">
+                  0 / 8
+                </strong>
+              </article>
+
+            </div>
+
+            <div
+              id="newRecordMessage"
+              class="new-record"
+              hidden
+            >
+              ★ New highest score achieved
+            </div>
+
+            <div class="result-buttons">
+
+              <button
+                type="button"
+                id="restartButton"
+                class="main-button"
+              >
+                Play Again
+                <span>↻</span>
+              </button>
+
+              <button
+                type="button"
+                id="homeButton"
+                class="home-button"
+              >
+                Back to Home
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+    <footer>
+      QuizSphere · HTML CSS JavaScript Quiz Application
+    </footer>
+
+  </main>
+</body>
+</html>
